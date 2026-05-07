@@ -5,95 +5,273 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Historia de los Videojuegos</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
 <style>
+
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family: Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
 }
 
 body{
-    background:#0f172a;
+    font-family:'Poppins', sans-serif;
+    background:#050816;
     color:white;
-    line-height:1.6;
+    overflow-x:hidden;
 }
 
-header{
+/* SCROLL */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:cyan;
+    border-radius:20px;
+}
+
+/* FONDO ANIMADO */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at 20% 20%, rgba(0,255,255,.15), transparent 20%),
+    radial-gradient(circle at 80% 30%, rgba(255,0,255,.15), transparent 20%),
+    radial-gradient(circle at 50% 80%, rgba(0,128,255,.15), transparent 20%);
+    z-index:-1;
+    animation:fondo 10s infinite alternate;
+}
+
+@keyframes fondo{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.1);
+    }
+}
+
+/* NAV */
+
+nav{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,.4);
+    backdrop-filter:blur(10px);
+    z-index:999;
+}
+
+.logo{
+    font-family:'Orbitron', sans-serif;
+    font-size:28px;
+    color:cyan;
+    font-weight:900;
+    text-shadow:0 0 15px cyan;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:cyan;
+}
+
+/* HERO */
+
+.hero{
     height:100vh;
-    background:linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
-    url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071&auto=format&fit=crop');
-    background-size:cover;
-    background-position:center;
     display:flex;
     justify-content:center;
     align-items:center;
     text-align:center;
-    padding:20px;
+    padding:0 10%;
+    position:relative;
 }
 
-header h1{
-    font-size:70px;
-    color:#00ffff;
-    text-shadow:0 0 20px cyan;
+.hero-content h1{
+    font-family:'Orbitron', sans-serif;
+    font-size:85px;
+    line-height:1.1;
+    text-shadow:0 0 25px cyan;
 }
 
-header p{
+.hero-content span{
+    color:cyan;
+}
+
+.hero-content p{
+    margin-top:25px;
     font-size:22px;
-    margin-top:20px;
+    color:#cbd5e1;
 }
 
-nav{
-    background:#020617;
-    padding:15px;
-    position:sticky;
-    top:0;
-    z-index:1000;
-    text-align:center;
-}
-
-nav a{
-    color:white;
+.btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:15px 40px;
+    background:linear-gradient(45deg, cyan, #0077ff);
+    color:black;
+    border-radius:50px;
     text-decoration:none;
-    margin:15px;
     font-weight:bold;
-    transition:0.3s;
+    transition:.4s;
+    box-shadow:0 0 20px cyan;
 }
 
-nav a:hover{
-    color:#00ffff;
+.btn:hover{
+    transform:scale(1.1);
 }
+
+/* SECCIONES */
 
 section{
-    padding:70px 10%;
+    padding:120px 10%;
 }
 
 .titulo{
-    font-size:40px;
-    color:#00ffff;
-    margin-bottom:30px;
     text-align:center;
+    font-size:50px;
+    margin-bottom:70px;
+    font-family:'Orbitron', sans-serif;
+    color:cyan;
+    text-shadow:0 0 20px cyan;
 }
 
-.card{
-    background:#1e293b;
+/* TIMELINE */
+
+.timeline{
+    position:relative;
+    max-width:1200px;
+    margin:auto;
+}
+
+.timeline::after{
+    content:'';
+    position:absolute;
+    width:6px;
+    background:cyan;
+    top:0;
+    bottom:0;
+    left:50%;
+    margin-left:-3px;
+    box-shadow:0 0 20px cyan;
+}
+
+.container{
+    padding:20px 40px;
+    position:relative;
+    width:50%;
+}
+
+.container.left{
+    left:0;
+}
+
+.container.right{
+    left:50%;
+}
+
+.content{
     padding:30px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
     border-radius:20px;
-    margin-bottom:30px;
-    transition:0.4s;
-    box-shadow:0 0 15px rgba(0,255,255,0.2);
+    border:1px solid rgba(255,255,255,.1);
+    transition:.4s;
+    box-shadow:0 0 15px rgba(0,255,255,.2);
 }
 
-.card:hover{
-    transform:scale(1.03);
+.content:hover{
+    transform:translateY(-10px);
     box-shadow:0 0 25px cyan;
 }
 
-.card h3{
-    color:#38bdf8;
+.content h2{
+    color:cyan;
     margin-bottom:15px;
-    font-size:28px;
 }
+
+.container::before{
+    content:'';
+    position:absolute;
+    width:25px;
+    height:25px;
+    right:-17px;
+    background:cyan;
+    border-radius:50%;
+    top:35px;
+    z-index:1;
+    box-shadow:0 0 15px cyan;
+}
+
+.right::before{
+    left:-8px;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,.05);
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 25px cyan;
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:cyan;
+}
+
+/* GALERIA */
 
 .galeria{
     display:grid;
@@ -103,134 +281,223 @@ section{
 
 .galeria img{
     width:100%;
-    height:250px;
+    height:300px;
     object-fit:cover;
-    border-radius:15px;
-    transition:0.4s;
+    border-radius:20px;
+    transition:.4s;
 }
 
 .galeria img:hover{
     transform:scale(1.05);
+    box-shadow:0 0 25px cyan;
 }
 
+/* FOOTER */
+
 footer{
-    background:#020617;
+    padding:40px;
     text-align:center;
-    padding:30px;
-    margin-top:50px;
+    background:#020617;
+    margin-top:80px;
 }
 
 footer p{
     color:#94a3b8;
 }
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero-content h1{
+    font-size:55px;
+}
+
+.timeline::after{
+    left:31px;
+}
+
+.container{
+    width:100%;
+    padding-left:70px;
+    padding-right:25px;
+}
+
+.container.right{
+    left:0%;
+}
+
+.container.left::before,
+.container.right::before{
+    left:15px;
+}
+
+}
+
 </style>
 </head>
 
 <body>
 
-<header>
-    <div>
-        <h1>Historia de los Videojuegos</h1>
-        <p>Desde Pong hasta la Realidad Virtual 🎮</p>
-    </div>
-</header>
+<!-- NAVBAR -->
 
 <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#origen">Origen</a>
-    <a href="#evolucion">Evolución</a>
-    <a href="#consolas">Consolas</a>
-    <a href="#galeria">Galería</a>
+    <div class="logo">GAME HISTORY</div>
+
+    <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#timeline">Historia</a></li>
+        <li><a href="#consolas">Consolas</a></li>
+        <li><a href="#galeria">Galería</a></li>
+    </ul>
 </nav>
 
-<section id="inicio">
-    <h2 class="titulo">El Inicio de una Revolución</h2>
+<!-- HERO -->
 
-    <div class="card">
-        <p>
-            Los videojuegos nacieron en los años 50 como experimentos tecnológicos.
-            Uno de los primeros juegos fue "Tennis for Two", creado en 1958.
-            Más adelante apareció "Pong" de Atari, considerado el primer gran éxito comercial. :contentReference[oaicite:0]{index=0}
-        </p>
-    </div>
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+    <h1>La Historia de los <span>Videojuegos</span></h1>
+
+    <p>
+        Un viaje desde los arcades clásicos hasta los mundos virtuales del futuro.
+    </p>
+
+    <a href="#timeline" class="btn">Explorar Historia</a>
+</div>
+
 </section>
 
-<section id="origen">
-    <h2 class="titulo">Décadas Importantes</h2>
+<!-- TIMELINE -->
 
-    <div class="card">
-        <h3>🕹️ Años 70 - Los Arcades</h3>
+<section id="timeline">
+
+<h2 class="titulo">Evolución Gamer</h2>
+
+<div class="timeline">
+
+<div class="container left">
+    <div class="content">
+        <h2>1958 - El Inicio</h2>
         <p>
-            Los salones arcade se volvieron populares gracias a juegos como Pong y Space Invaders.
-            Atari revolucionó la industria y los videojuegos empezaron a llegar a millones de personas. :contentReference[oaicite:1]{index=1}
+            William Higinbotham creó Tennis for Two,
+            considerado uno de los primeros videojuegos.
         </p>
     </div>
+</div>
 
-    <div class="card">
-        <h3>👾 Años 80 - La Era Dorada</h3>
+<div class="container right">
+    <div class="content">
+        <h2>1972 - Atari y Pong</h2>
         <p>
-            Nintendo cambió el mundo gamer con la NES y personajes icónicos como Mario.
-            También nacieron títulos legendarios como Pac-Man y Donkey Kong.
+            Pong revolucionó los videojuegos arcade y
+            marcó el nacimiento de la industria gamer.
         </p>
     </div>
+</div>
 
-    <div class="card">
-        <h3>🔥 Años 90 - Revolución 3D</h3>
+<div class="container left">
+    <div class="content">
+        <h2>1985 - Nintendo</h2>
         <p>
-            Consolas como PlayStation y Nintendo 64 llevaron los gráficos 3D a otro nivel.
-            Juegos como Super Mario 64 y Doom marcaron la historia. :contentReference[oaicite:2]{index=2}
+            La NES salvó la industria y nacieron leyendas
+            como Mario Bros y Zelda.
         </p>
     </div>
+</div>
 
-    <div class="card">
-        <h3>🌎 2000 - Online y Competitivo</h3>
+<div class="container right">
+    <div class="content">
+        <h2>1995 - La Era 3D</h2>
         <p>
-            Llegaron los juegos online, el internet gaming y los eSports.
-            Xbox, PlayStation 2 y PC dominaron la industria gamer.
+            PlayStation y Nintendo 64 llevaron los gráficos
+            3D a otro nivel.
         </p>
     </div>
+</div>
 
-    <div class="card">
-        <h3>🚀 Actualidad</h3>
+<div class="container left">
+    <div class="content">
+        <h2>2005 - Online Gaming</h2>
         <p>
-            Hoy existen juegos en realidad virtual, streaming, inteligencia artificial y mundos abiertos gigantes.
-            La industria genera miles de millones de dólares al año y sigue creciendo. :contentReference[oaicite:3]{index=3}
+            Xbox Live y PlayStation Network cambiaron la forma
+            de jugar conectando millones de personas.
         </p>
     </div>
+</div>
+
+<div class="container right">
+    <div class="content">
+        <h2>2026 - Futuro Gamer</h2>
+        <p>
+            Realidad virtual, inteligencia artificial y gaming
+            en la nube dominan la nueva generación.
+        </p>
+    </div>
+</div>
+
+</div>
+
 </section>
 
-|||||||||<section id="consolas">
-    <h2 class="titulo">Consolas Más Icónicas</h2>
+<!-- CONSOLAS -->
 
-    <div class="card">
-        <ul>
-            <li>🎮 Atari 2600</li>
-            <li>🎮 Nintendo Entertainment System (NES)</li>
-            <li>🎮 Sega Genesis</li>
-            <li>🎮 PlayStation</li>
-            <li>🎮 PlayStation 2</li>
-            <li>🎮 Xbox</li>
-            <li>🎮 Nintendo Switch</li>
-        </ul>
-    </div>
+<section id="consolas">
+
+<h2 class="titulo">Consolas Legendarias</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=2070&auto=format&fit=crop">
+<h3>Atari</h3>
+<p>
+La consola que inició la revolución arcade.
+</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071&auto=format&fit=crop">
+<h3>Nintendo</h3>
+<p>
+La empresa que cambió la historia gamer.
+</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=2069&auto=format&fit=crop">
+<h3>PlayStation</h3>
+<p>
+La consola que llevó el gaming al 3D.
+</p>
+</div>
+
+</div>
+
 </section>
+
+<!-- GALERIA -->
 
 <section id="galeria">
-    <h2 class="titulo">Galería Gamer</h2>
 
-    <div class="galeria">
-        <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=2070&auto=format&fit=crop">
-        
-        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=2069&auto=format&fit=crop">
-        
-        <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=2070&auto=format&fit=crop">
-        
-        <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=2070&auto=format&fit=crop">
-    </div>
+<h2 class="titulo">Galería Gamer</h2>
+
+<div class="galeria">
+
+<img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=2070&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=2070&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=2070&auto=format&fit=crop">
+
+</div>
+
 </section>
 
 <footer>
-    <p>🎮 Página creada sobre la Historia de los Videojuegos - 2026</p>
+    <p>🎮 Historia de los Videojuegos | Diseño Futurista Gamer 2026</p>
 </footer>
 
 </body>
