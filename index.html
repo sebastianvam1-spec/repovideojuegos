@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia de los Videojuegos</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    line-height:1.6;
+}
+
+header{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+    url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=2071&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+header h1{
+    font-size:70px;
+    color:#00ffff;
+    text-shadow:0 0 20px cyan;
+}
+
+header p{
+    font-size:22px;
+    margin-top:20px;
+}
+
+nav{
+    background:#020617;
+    padding:15px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00ffff;
+}
+
+section{
+    padding:70px 10%;
+}
+
+.titulo{
+    font-size:40px;
+    color:#00ffff;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:30px;
+    transition:0.4s;
+    box-shadow:0 0 15px rgba(0,255,255,0.2);
+}
+
+.card:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 25px cyan;
+}
+
+.card h3{
+    color:#38bdf8;
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.galeria img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.4s;
+}
+
+.galeria img:hover{
+    transform:scale(1.05);
+}
+
+footer{
+    background:#020617;
+    text-align:center;
+    padding:30px;
+    margin-top:50px;
+}
+
+footer p{
+    color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Historia de los Videojuegos</h1>
+        <p>Desde Pong hasta la Realidad Virtual 🎮</p>
+    </div>
+</header>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#origen">Origen</a>
+    <a href="#evolucion">Evolución</a>
+    <a href="#consolas">Consolas</a>
+    <a href="#galeria">Galería</a>
+</nav>
+
+<section id="inicio">
+    <h2 class="titulo">El Inicio de una Revolución</h2>
+
+    <div class="card">
+        <p>
+            Los videojuegos nacieron en los años 50 como experimentos tecnológicos.
+            Uno de los primeros juegos fue "Tennis for Two", creado en 1958.
+            Más adelante apareció "Pong" de Atari, considerado el primer gran éxito comercial. :contentReference[oaicite:0]{index=0}
+        </p>
+    </div>
+</section>
+
+<section id="origen">
+    <h2 class="titulo">Décadas Importantes</h2>
+
+    <div class="card">
+        <h3>🕹️ Años 70 - Los Arcades</h3>
+        <p>
+            Los salones arcade se volvieron populares gracias a juegos como Pong y Space Invaders.
+            Atari revolucionó la industria y los videojuegos empezaron a llegar a millones de personas. :contentReference[oaicite:1]{index=1}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>👾 Años 80 - La Era Dorada</h3>
+        <p>
+            Nintendo cambió el mundo gamer con la NES y personajes icónicos como Mario.
+            También nacieron títulos legendarios como Pac-Man y Donkey Kong.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🔥 Años 90 - Revolución 3D</h3>
+        <p>
+            Consolas como PlayStation y Nintendo 64 llevaron los gráficos 3D a otro nivel.
+            Juegos como Super Mario 64 y Doom marcaron la historia. :contentReference[oaicite:2]{index=2}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🌎 2000 - Online y Competitivo</h3>
+        <p>
+            Llegaron los juegos online, el internet gaming y los eSports.
+            Xbox, PlayStation 2 y PC dominaron la industria gamer.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>🚀 Actualidad</h3>
+        <p>
+            Hoy existen juegos en realidad virtual, streaming, inteligencia artificial y mundos abiertos gigantes.
+            La industria genera miles de millones de dólares al año y sigue creciendo. :contentReference[oaicite:3]{index=3}
+        </p>
+    </div>
+</section>
+
+|||||||||<section id="consolas">
+    <h2 class="titulo">Consolas Más Icónicas</h2>
+
+    <div class="card">
+        <ul>
+            <li>🎮 Atari 2600</li>
+            <li>🎮 Nintendo Entertainment System (NES)</li>
+            <li>🎮 Sega Genesis</li>
+            <li>🎮 PlayStation</li>
+            <li>🎮 PlayStation 2</li>
+            <li>🎮 Xbox</li>
+            <li>🎮 Nintendo Switch</li>
+        </ul>
+    </div>
+</section>
+
+<section id="galeria">
+    <h2 class="titulo">Galería Gamer</h2>
+
+    <div class="galeria">
+        <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=2070&auto=format&fit=crop">
+        
+        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?q=80&w=2069&auto=format&fit=crop">
+        
+        <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?q=80&w=2070&auto=format&fit=crop">
+        
+        <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=2070&auto=format&fit=crop">
+    </div>
+</section>
+
+<footer>
+    <p>🎮 Página creada sobre la Historia de los Videojuegos - 2026</p>
+</footer>
+
+</body>
+</html>
